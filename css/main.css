@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Brand Colors */
+  --primary: #c45b7c;
+  --primary-dark: #a24765;
+  --accent: #f2d4dd;
+  --accent-light: #faeef3;
+
+  /* Backgrounds */
+  --bg: #fcf8fa;
+  --card: #ffffff;
+  --secondary: #f7edf3;
+
+  /* Text */
+  --text: #3a2b33;
+  --muted: #75606a;
+
+  /* Borders */
+  --border: rgba(196, 91, 124, 0.18);
+
+  /* Fonts */
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+
+  /* Misc */
+  --radius: 1rem;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── NAVBAR ─────────────────────────────────────────────── */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--primary);
+  box-shadow: 0 2px 12px rgba(0,0,0,.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+}
+
+.nav-brand a {
+  font-family: var(--serif);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition: opacity .2s;
+}
+.nav-brand a:hover { opacity: .8; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-family: var(--sans);
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+}
+
+/* ── PAGE CONTAINER ─────────────────────────────────────── */
+
+.page-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ── DROPDOWN ─────────────────────────────────────────────── */
+
+.nav-dropdown-wrap {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.75);
+  padding: 0;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+
+.dropdown-toggle:hover,
+.dropdown-toggle[aria-expanded="true"] {
+  color: #fff;
+  border-bottom-color: rgba(255,255,255,.4);
+}
+
+.dropdown-toggle .chevron {
+  font-size: .7rem;
+  transition: transform .22s;
+  line-height: 1;
+}
+
+.dropdown-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + .75rem);
+  right: 0;
+  width: 230px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,.15);
+  overflow: hidden;
+  z-index: 200;
+}
+
+.dropdown-menu.open { display: block; }
+
+.dropdown-menu a {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding: .875rem 1.25rem;
+  text-decoration: none;
+  transition: background .15s;
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdown-menu a:last-child { border-bottom: none; }
+
+.dropdown-menu a:hover { background: var(--secondary); }
+
+.dropdown-menu a .d-title {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dropdown-menu a .d-sub {
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+
+.site-footer {
+  background: var(--text);
+  color: #fff;
+  margin-top: 5rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2.5rem;
+}
+
+.footer-col h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 .75rem;
+}
+
+.footer-col p,
+.footer-col a {
+  font-size: .875rem;
+  color: rgba(255,255,255,.6);
+  text-decoration: none;
+  display: block;
+  margin-bottom: .4rem;
+  transition: color .2s;
+}
+.footer-col a:hover { color: var(--accent); }
+
+.footer-label {
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.35);
+  margin-bottom: .75rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  text-align: center;
+  padding: 1rem 2rem;
+  font-size: .75rem;
+  color: rgba(255,255,255,.25);
+}
+
+/* ── SHARED HERO ────────────────────────────────────────── */
+
+.page-hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.page-hero .eyebrow {
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+.page-hero p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.72);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── UTILITY ────────────────────────────────────────────── */
+
+.btn-primary {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .65rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-accent {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .65rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.btn-accent:hover { opacity: .88; }
+
+@media (max-width: 640px) {
+  .navbar { padding: 0 1rem; }
+  .nav-links { display: none; }
+}

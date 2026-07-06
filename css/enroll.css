@@ -1,0 +1,134 @@
+.enroll-hero {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: #fff;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.enroll-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  margin: 0 0 .875rem;
+}
+
+.enroll-hero p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.8);
+  margin: 0;
+}
+
+/* Accordion */
+
+.category {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  margin-bottom: 1rem;
+}
+
+.dropdown-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1.25rem 1.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+}
+
+.dropdown-title:hover {
+  background: var(--secondary);
+}
+
+.arrow {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.category-content {
+  padding: 0 1.75rem 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.hidden {
+  display: none;
+}
+
+.category-descript {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 1.25rem 0 1.5rem;
+}
+
+/* Class grid */
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.class-card {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: .875rem;
+  padding: 1.25rem;
+  transition: transform .18s;
+}
+
+.class-card:hover {
+  transform: translateY(-3px);
+}
+
+.class-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: .25rem;
+}
+
+.class-card p {
+  font-size: .85rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: .35rem 0;
+}
+
+.register-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  margin-top: .75rem;
+}
+
+.register-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 640px) {
+  .dropdown-title {
+    font-size: 1.1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .category-content {
+    padding: 0 1.25rem 1.25rem;
+  }
+}
